@@ -43,7 +43,7 @@ html {
 
 body {
     font-family: 'Open Sans', sans-serif;
-    background: #f5f5f5;
+    background: #f1f1f1;
     color: var(--text-dark);
     overflow-x: hidden;
     min-height: 100vh;
@@ -235,21 +235,32 @@ body {
 
 /* Steps Container */
 .steps-container {
-    max-width: 800px;
+    max-width: 900px;
+    /* Increased max-width for better grid layout */
     margin: 0 auto;
     padding: 2rem 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
+    margin-top: 1rem;
 }
 
 /* Steps Styling */
+.section-headline-red {
+    font-family: 'Gotham', sans-serif;
+    font-weight: 900;
+    font-size: 2.2rem;
+    color: var(--primary-red);
+    text-align: center;
+    margin: 4rem 0 2rem;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
+}
+
 .step-card {
     background: transparent;
     border-radius: 0;
     overflow: visible;
     box-shadow: none;
     text-align: center;
+    margin-bottom: 3rem;
     transition: transform 0.3s ease;
 }
 
@@ -260,13 +271,13 @@ body {
 .step-header {
     background: transparent;
     padding: 0;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .step-number {
     font-family: 'Gotham', sans-serif;
     font-weight: 900;
-    font-size: 4rem;
+    font-size: 3.5rem;
     color: var(--primary-red);
     text-transform: uppercase;
     letter-spacing: -2px;
@@ -274,16 +285,49 @@ body {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.step-body {
-    padding: 0 1rem;
+.step-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+    text-align: left;
 }
 
-.step-body p {
-    font-size: 1.5rem;
-    line-height: 1.3;
+.step-text-col {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.step-visual-col {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Ensure visual elements fit */
+.step-image-container,
+.prize-table {
+    width: 100%;
+    max-width: 400px;
+}
+
+.step-illustration {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+.step-body p,
+.step-text-col p {
+    font-size: 1.3rem;
+    line-height: 1.4;
     color: var(--text-dark);
     font-weight: 700;
-    margin-bottom: 2rem;
+    margin-bottom: 0;
 }
 
 .highlight {
@@ -291,67 +335,32 @@ body {
     font-weight: 900;
 }
 
-/* Prize Table */
-.prize-table {
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    margin-top: 2rem;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+.text-large {
+    font-size: 1.8rem;
+    line-height: 1.2;
 }
 
-.table-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 1rem 2rem;
-    border-bottom: 1px solid #f0f0f0;
-    align-items: center;
-}
+/* Responsive Grid */
+@media (max-width: 768px) {
+    .step-content-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: center;
+    }
 
-.table-row span {
-    font-weight: 600;
-}
+    .step-text-col {
+        text-align: center;
+    }
 
-.table-row:last-child {
-    border-bottom: none;
-}
+    .step-visual-col {
+        justify-content: center;
+    }
 
-.table-row.header {
-    background: var(--primary-red);
-    color: white;
-    font-weight: 900;
-    text-transform: uppercase;
-    font-family: 'Gotham', sans-serif;
-    letter-spacing: 1px;
-    font-size: 0.9rem;
-}
-
-/* Step Illustration */
-.step-image-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 2rem;
-}
-
-.step-illustration {
-    max-width: 100%;
-    height: auto;
-    max-height: 400px;
-    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
-    transition: transform 0.3s ease;
-}
-
-.step-illustration:hover {
-    transform: scale(1.02);
-}
-
-.small-note {
-    font-size: 0.8rem;
-    color: #666;
-    margin-top: 1rem;
+    .section-headline-red {
+        font-size: 1.5rem;
+        margin: 3rem 0 1.5rem;
+        line-height: 1.2;
+    }
 }
 
 /* Important Info Section */
@@ -472,6 +481,7 @@ body {
     font-weight: 400;
 }
 
+/* Footer */
 footer {
     text-align: center;
     padding: 2rem;
@@ -564,6 +574,18 @@ footer {
     .footer-links {
         display: flex;
         /* Visible on mobile */
+    }
+
+    .pulse-cta-container {
+        padding: 1rem 0;
+        margin-top: 0.5rem;
+    }
+
+    .pulse-button {
+        font-size: 1.3rem !important;
+        padding: 1rem 1rem !important;
+        width: 100%;
+        max-width: 350px;
     }
 }
 
